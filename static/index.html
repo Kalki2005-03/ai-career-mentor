@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VTU AI career mentor</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-home>
+<div id="scene"></div>
+<header>
+  <div class="brand"><span id="logo"></span><div><h1>AI career mentor</h1><p>For VTU 5th semester AI students. Not an official VTU service.</p></div></div>
+  <nav aria-label="Sections"><a href="#mentor" data-i="chat">Mentor</a><a href="#plan" data-i="plan">My plan</a><a href="#profile" data-i="user">Profile</a><a href="#setup" data-i="key">Setup</a></nav>
+</header>
+<main>
+  <section class="view" id="v-mentor">
+    <aside id="side" aria-label="Past chats"><button class="go" id="new2">New chat</button><div id="list"></div><span data-bird></span></aside>
+    <div class="room">
+      <div class="bar"><select id="chats" aria-label="Conversations"></select><button id="new">New chat</button><button id="del" hidden>Delete</button></div>
+      <div id="log"><div id="msgs"></div></div>
+      <div id="composer">
+        <div class="row"><textarea id="draft" rows="1" aria-label="Your message"></textarea><button class="go" id="send">Send</button></div>
+        <div class="under"><button id="pdfBtn" hidden>Add resume PDF</button><input type="file" id="pdf" accept=".pdf,.txt,application/pdf,text/plain" hidden><span id="status" role="status">Loading your saved work…</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="view page" id="v-plan" hidden><div class="wrap"><div id="trail"></div><div class="sheet" id="planBox"></div></div></section>
+  <section class="view page" id="v-profile" hidden><div class="wrap sheet duo">
+    <div><h2>Tell your mentor about you</h2>
+    <form class="grid" id="form">
+      <label class="wide">What you're aiming for<input id="goal" placeholder="ML engineer, data analyst, GATE, not sure yet…"></label>
+      <label>Programme<select id="branch"><option value="">Choose</option><option>Artificial Intelligence and Machine Learning</option><option>Artificial Intelligence and Data Science</option><option>CSE (AI and ML)</option><option>Another branch</option></select></label>
+      <label>Semester<select id="sem"><option value="5">5th</option><option value="6">6th</option><option value="7">7th</option><option value="8">8th</option></select></label>
+      <label>College type<select id="ctype"><option value="">Choose</option><option value="VTU affiliated, follows the VTU 2022 scheme">Follows the VTU 2022 scheme</option><option value="Autonomous, has its own syllabus">Autonomous, own syllabus</option></select></label>
+      <label>5th semester elective<input id="elective" list="electives" placeholder="Computer Vision"></label>
+      <label>CGPA so far<input id="grade" placeholder="7.8 out of 10"></label>
+      <label>Hours a week for career work<input id="hours" type="number" min="1" max="60" inputmode="numeric" placeholder="8"></label>
+      <label class="wide">Skills and tools you can use today<textarea id="skills" rows="2" placeholder="Python, SQL, pandas, a little scikit-learn"></textarea></label>
+      <label class="wide">Projects, internships, clubs<textarea id="exp" rows="3"></textarea></label>
+      <label class="wide">Anything that limits you<textarea id="limits" rows="2" placeholder="Backlogs, budget, must stay in my city…"></textarea></label>
+    </form>
+    <datalist id="electives"></datalist>
+    <button class="go" id="toChat">Talk to the mentor</button>
+    <p class="note" id="where" style="margin-top:18px"></p>
+    <p class="note" style="margin-top:8px">Subjects come from <a href="https://vtu.ac.in/pdf/2022_3to8/58aimlsch.pdf" target="_blank" rel="noopener">VTU's 2022 scheme for AI and ML</a>. If your college is autonomous, tell the mentor your own subjects.</p></div>
+    <div class="guide"><p class="bubble" id="tip"></p><span data-bird></span></div>
+  </div></section>
+  <section class="view page" id="v-setup" hidden><div class="wrap sheet duo">
+    <div><h2>Connect your NVIDIA key</h2>
+    <p style="margin-top:10px;max-width:60ch">The mentor's answers come from an AI model that NVIDIA hosts. You need your own API key.</p>
+    <ol class="steps">
+      <li>Sign in or create an account at <a href="https://build.nvidia.com" target="_blank" rel="noopener">build.nvidia.com</a>. It may ask to verify your phone.</li>
+      <li>Open a model marked Free Endpoint and choose to generate an API key.</li>
+      <li>Copy the key, paste it below and test it.</li>
+    </ol>
+    <form class="grid" id="keyForm" autocomplete="off">
+      <label>NVIDIA API key<input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key"></label>
+      <label>Model<input id="model" list="models" spellcheck="false"></label>
+    </form>
+    <datalist id="models"><option value="nvidia/nemotron-3.5-super-vl-120b-a12b"><option value="nvidia/nemotron-3-ultra-550b-a55b"><option value="nvidia/nemotron-3.5-lightning-30b-a3b"></datalist>
+    <button class="go" id="saveKey">Save and test</button>
+    <p id="keyMsg" role="status" style="margin-top:12px"></p>
+    <h3 style="margin-top:26px">Before you use it</h3>
+    <p style="max-width:65ch">NVIDIA's free access is a trial for testing, not for a public service. NVIDIA records what you send and may use it to improve its products, so leave out your name, phone number, address and anything confidential. The key is saved only on this computer, in the file named .env.</p></div>
+    <div class="guide"><p class="bubble">Once the key works, I can answer you.</p><span data-bird></span></div>
+  </div></section>
+</main>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<script src="api.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
